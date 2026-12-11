@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generic runtime case; original keys take precedence",
+  "type": "object",
+  "required": ["case_id", "output_contract"],
+  "properties": {
+    "case_id": {"type": ["string", "integer"]},
+    "output_contract": {"description": "Original organizer contract; accepted as an object or field list.", "type": ["object", "array"]},
+    "inputs": {"type": ["object", "array"]},
+    "materials": {"type": ["object", "array"]},
+    "resources": {"type": ["object", "array"]},
+    "task": {"type": ["string", "object"]},
+    "constraints": {"type": "object"}
+  },
+  "additionalProperties": true
+}

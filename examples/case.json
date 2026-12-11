@@ -1,0 +1,28 @@
+{
+  "case_id": "synthetic-template-example",
+  "output_contract": {
+    "editable_presentation": {"type": "string", "required": true},
+    "rendered_pdf": {"type": "string", "required": true},
+    "slide_previews": {"type": "array", "required": true},
+    "evidence": {"type": "array", "required": true},
+    "verification": {"type": "array", "required": true},
+    "template_map": {"type": "string", "required": true},
+    "layout_map": {"type": "string", "required": true},
+    "change_log": {"type": "array", "required": true},
+    "status": {"type": "string", "required": true},
+    "missing_information": {"type": "array", "required": true},
+    "uncertainty": {"type": "array", "required": true}
+  },
+  "inputs": {
+    "source_pdf": "source.pdf",
+    "template_pptx": "template.pptx",
+    "starting_deck": "starting_deck.pptx"
+  },
+  "constraints": {
+    "slide_count": 6,
+    "audience": "interdisciplinary researchers",
+    "time_minutes": 8,
+    "language": "English",
+    "min_font_size_pt": 18
+  }
+}

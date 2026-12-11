@@ -1,0 +1,21 @@
+{
+  "geometry_tolerance_px": 2.0,
+  "emu_per_px": 9525,
+  "font_step_pt": 1,
+  "max_font_steps": 4,
+  "default_min_body_pt": 18,
+  "default_min_title_pt": 24,
+  "line_height_factor": 1.22,
+  "image_fit": "contain",
+  "auto_fit": false,
+  "render_dpi": 110,
+  "fallback_role_order": ["cover", "problem", "method", "result", "limitations", "conclusion"],
+  "metric_font_fallbacks": {
+    "Calibri": ["Carlito", "Liberation Sans", "DejaVu Sans"],
+    "Arial": ["Liberation Sans", "DejaVu Sans"],
+    "Times New Roman": ["Liberation Serif", "DejaVu Serif"],
+    "Cambria": ["Caladea", "Liberation Serif", "DejaVu Serif"],
+    "SimSun": ["Noto Serif CJK SC", "Source Han Serif SC", "DejaVu Serif"],
+    "Microsoft YaHei": ["Noto Sans CJK SC", "Source Han Sans SC", "DejaVu Sans"]
+  }
+}

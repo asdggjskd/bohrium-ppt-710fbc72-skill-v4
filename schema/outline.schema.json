@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Page-level academic presentation outline",
+  "type": "object",
+  "required": ["slides"],
+  "properties": {
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["page", "role", "title", "claim", "bullets", "notes", "evidence"],
+        "properties": {
+          "page": {"type": "integer", "minimum": 1},
+          "source_slides": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true, "description": "Original starting-deck slide numbers preserved, merged or reorganized into this output slide"},
+          "role": {"enum": ["cover", "problem", "method", "result", "limitations", "conclusion", "section", "evidence"]},
+          "roles": {"type": "array", "items": {"enum": ["cover", "problem", "method", "result", "limitations", "conclusion", "section", "evidence"]}, "uniqueItems": true},
+          "title": {"type": "string", "minLength": 1},
+          "claim": {"type": "string", "minLength": 1},
+          "layout": {"type": ["string", "null"], "minLength": 1, "description": "Exact layout name from layout_map.json, or null to request deterministic area-aware selection"},
+          "bullets": {"type": "array", "items": {"type": "string"}, "maxItems": 6},
+          "notes": {"type": "string", "minLength": 1},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_id", "page", "quote"],
+              "properties": {
+                "source_id": {"type": "string"},
+                "page": {"type": "integer", "minimum": 1},
+                "section": {"type": "string"},
+                "figure": {"type": "string"},
+                "table": {"type": "string"},
+                "quote": {"type": "string", "minLength": 1}
+              },
+              "additionalProperties": true
+            }
+          },
+          "visual": {
+            "type": ["object", "null"],
+            "properties": {
+              "source_id": {"type": "string"},
+              "page": {"type": "integer", "minimum": 1},
+              "shape_index": {"type": "integer", "minimum": 1, "description": "Optional exact shape index from source_pages.json to disambiguate overlapping visuals"},
+              "rect": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "caption": {"type": "string", "maxLength": 160, "description": "Concise visible source/figure caption; do not repeat the full paragraph"},
+              "figure": {"type": "string"},
+              "table": {"type": "string"}
+            },
+            "additionalProperties": false
+          },
+          "visual_exclusions": {
+            "type": "array",
+            "description": "Substantive original visuals deliberately not carried forward, with an auditable reason",
+            "items": {
+              "type": "object",
+              "required": ["source_id", "page", "rect", "reason"],
+              "properties": {
+                "source_id": {"type": "string"},
+                "page": {"type": "integer", "minimum": 1},
+                "shape_index": {"type": "integer", "minimum": 1},
+                "rect": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+                "reason": {"type": "string", "minLength": 1}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}
